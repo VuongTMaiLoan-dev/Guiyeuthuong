@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gửi yêu thương 💌</title>
+  <link rel="stylesheet" href="Guiyeuthuongdenanh.css">
+</head>
+<body>
+
+ 
+<div id="ytPlayer"></div>
+
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+  let player;
+
+  
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('ytPlayer', {
+      height: '0',
+      width: '0',
+      videoId: 'h4-V86vG5Po', 
+      playerVars: {
+        autoplay: 1,
+        loop: 1,
+        playlist: 'h4-V86vG5Po',
+        controls: 0,
+        showinfo: 0,
+        modestbranding: 1
+      },
+      events: {
+        'onReady': (event) => {
+          event.target.playVideo();
+        }
+      }
+    });
+  }
+
+ 
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('startBtn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        if (player && player.playVideo) {
+          player.playVideo();
+        }
+      });
+    }
+  });
+</script>
+
+
+  
+  <div class="intro-screen" id="intro">
+    <h1>💖 Gửi đến anh yêu 💖</h1>
+    <button id="startBtn">Gửi yêu thương 💌</button>
+  </div>
+
+ 
+  <div class="container hidden" id="content">
+
+    <div class="step step1 hidden" id="step1">
+      <div class="photos">
+        <img src="anh2.jpg" alt="Ảnh của em" class="side-photo left">
+        <img src="anh1.jpg" alt="Ảnh của anh" class="side-photo right">
+      </div>
+      <p>Chào chàng trai ấm áp của em  💕</p>
+      <button class="nextBtn">Tiếp tục ➡️</button>
+    </div>
+
+    <div class="step step2 hidden" id="step2">
+      <p>Anh là động lực, là những niềm hạnh phúc bình dị của em 💖</p>
+      <button class="nextBtn">Xem lời chúc cuối 💝</button>
+    </div>
+
+    <div class="step step3 hidden" id="step3">
+      <div class="message-box">
+        <h2>Lời chúc dành cho anh 💞</h2>
+        <p id="finalMessage"></p>
+      </div>
+    </div>
+
+  </div>
+
+
+  <script src="https://www.youtube.com/watch?v=h4-V86vG5Po"></script>
+  <script>
+    
+    let player;
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('ytPlayer', {
+        height: '0',
+        width: '0',
+        videoId: 'h4-V86vG5Po',
+        playerVars: { autoplay: 1, loop: 1, playlist: 'h4-V86vG5Po', controls: 0 },
+        events: {
+          'onReady': (event) => event.target.playVideo()
+        }
+      });
+    }
+  </script>
+
+  <script>
+
+    const startBtn = document.getElementById('startBtn');
+    const intro = document.getElementById('intro');
+    const content = document.getElementById('content');
+    const steps = document.querySelectorAll('.step');
+    let currentStep = 0;
+
+    startBtn.addEventListener('click', () => {
+      intro.classList.add('hidden');
+      content.classList.remove('hidden');
+      showStep(0);
+      startHearts();
+      createMouseHearts();
+    });
+
+    function showStep(index) {
+      steps.forEach(step => step.classList.add('hidden'));
+      if(steps[index]) {
+        steps[index].classList.remove('hidden');
+        if(index === 2) startTypewriter();
+      }
+    }
+
+    document.querySelectorAll('.nextBtn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentStep++;
+        showStep(currentStep);
+      });
+    });
+
+    
+    const containerHeart = document.querySelector('.heart-container');
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.top = Math.random() * 100 + 'vh';
+      heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+      heart.style.opacity = Math.random() * 0.7 + 0.3;
+      containerHeart.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    function startHearts() { setInterval(createHeart, 400); }
+
+    
+    function createMouseHearts() {
+      document.body.addEventListener('mousemove', function(e) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.style.left = e.pageX + 'px';
+        heart.style.top = e.pageY + 'px';
+        heart.style.width = '20px';
+        heart.style.height = '20px';
+        containerHeart.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+      });
+    }
+
+   
+    const finalMessage = "Em biết rằng dạo này anh mệt nhưng chẳng bao giờ anh để em phải lo lắng. Em luôn ở bên anh, ủng hộ anh và yêu thương anh vô điều kiện 💗Chàng trai của em cố gắng lên nhé 💌 EM YÊU ANH NHIỀU";
+    function startTypewriter() {
+      let i = 0;
+      const p = document.getElementById('finalMessage');
+      p.textContent = "";
+      const interval = setInterval(() => {
+        p.textContent += finalMessage.charAt(i);
+        i++;
+        if(i >= finalMessage.length) clearInterval(interval);
+      }, 50);
+    }
+  </script>
+
+</body>
+</html>

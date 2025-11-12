@@ -1,0 +1,108 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Comic Sans MS", cursive;
+  background: linear-gradient(to bottom right, #ffe6f0, #fff);
+  overflow: hidden;
+  height: 100vh;
+}
+
+.container {
+  position: relative;
+  max-width: 600px;
+  margin: auto;
+  text-align: center;
+}
+
+.intro-screen {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+button {
+  background: #ff6b9b;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+  margin-top: 15px;
+}
+button:hover { background: #ff85b2; transform: scale(1.05); }
+
+.hidden { display: none; }
+
+.photos {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.side-photo {
+  width: 80px;
+  border-radius: 15px;
+  transition: transform 0.3s;
+}
+.side-photo:hover { transform: scale(1.1) rotate(3deg); }
+
+.message-box {
+  background: #ffffff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(255, 180, 200, 0.5);
+  text-align: center;
+}
+
+.message-box h2 { color: #d94f7e; }
+.message-box p { font-size: 1.1rem; color: #555; }
+
+.heart-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff6b9b;
+  transform: rotate(-45deg);
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ff6b9b;
+  border-radius: 50%;
+}
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+.heart::after {
+  left: 10px;
+  top: 0;
+}
+
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) rotate(-45deg) scale(1); opacity: 1; }
+  50% { transform: translateY(-50px) rotate(-45deg) scale(1.2); opacity: 0.8; }
+  100% { transform: translateY(-100px) rotate(-45deg) scale(1); opacity: 0; }
+}
+
+.heart {
+  animation: floatHeart linear infinite;
+}
